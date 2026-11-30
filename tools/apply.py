@@ -1,4 +1,5 @@
 import json, glob, os, sys
+from typo import typograph
 
 DONE = 'patches/applied.txt'
 done = set(open(DONE).read().split()) if os.path.exists(DONE) else set()
@@ -18,6 +19,8 @@ for p in sorted(glob.glob('patches/*.json')):
             s = s[:i] + e['text'] + s[i:]
         elif 'write' in e:
             s = e['write']
+        elif e.get('typograph'):
+            s = typograph(s)
         else:
             old = e['old']
             c = s.count(old)
