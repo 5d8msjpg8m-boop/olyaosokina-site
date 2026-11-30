@@ -1,0 +1,9 @@
+{
+ "note": "Поворот мозга пальцем влево-вправо",
+ "edits": [
+  {
+   "old": "fig.addEventListener(\"pointermove\", e => { if (!drag) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = e.clientX; sy = e.clientY; moved += Math.abs(dx)+Math.abs(dy); });",
+   "new": "fig.addEventListener(\"pointermove\", e => { if (!drag) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = e.clientX; sy = e.clientY; moved += Math.abs(dx)+Math.abs(dy); tYaw += dx*.008; yaw = tYaw; if (e.pointerType === \"mouse\"){ tPitch = Math.max(-.9, Math.min(.9, tPitch + dy*.006)); pitch = tPitch; } if (!vis) draw(); });"
+  }
+ ]
+}
