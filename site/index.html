@@ -1220,6 +1220,17 @@ const W = windowState();
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
 if (C.gaMeasurementId){ const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(C.gaMeasurementId); document.head.appendChild(g); gtag("js", new Date()); gtag("config", C.gaMeasurementId, { anonymize_ip: true }); }
+/* --- аналитика: какие блоки досматривают, глубина прокрутки, вкладки, вопросы --- */
+(function(){ if (!window.IntersectionObserver) return;
+  const ga=(n,p)=>{ try{ window.dataLayer.push(Object.assign({event:n},p)); if (C.gaMeasurementId) gtag("event",n,p); }catch(e){} };
+  const NAMES={open:"01_okno",formats:"02_tarify",author:"03_avtor",for:"04_boli",compare:"05_shagi",why:"06_metodologiya","f-a":"07_strategiya","f-b":"08_cikl","f-c":"09_anatomiya","f-d":"10_nasledie",faq:"11_voprosy",diagnostic:"12_diagnostika",media:"13_youtube"};
+  const seen=new Set(); const io=new IntersectionObserver(es=>es.forEach(e=>{ const id=e.target.id; if(e.isIntersecting && !seen.has(id)){ seen.add(id); ga("section_view",{section:NAMES[id]||id}); io.unobserve(e.target);} }),{rootMargin:"-45% 0px -45% 0px",threshold:0});
+  document.querySelectorAll("section[id]").forEach(s=>io.observe(s));
+  const marks=[25,50,75,100], hit=new Set(); addEventListener("scroll",()=>{ const h=document.documentElement; const p=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100); marks.forEach(m=>{ if(p>=m && !hit.has(m)){ hit.add(m); ga("scroll_depth",{percent:m}); } }); },{passive:true});
+  document.querySelectorAll(".track-tabs button").forEach(b=>b.addEventListener("click",()=>{ const sec=b.closest("section"); ga("path_tab",{section:NAMES[sec&&sec.id]||"", tab:b.textContent.trim().slice(0,60)}); }));
+  document.querySelectorAll("#faq details summary").forEach(sm=>sm.addEventListener("click",()=>ga("faq_open",{question:sm.textContent.trim().slice(0,90)})));
+  document.querySelectorAll("details.story summary").forEach(sm=>sm.addEventListener("click",()=>ga("story_open",{})));
+})();
 const track = (name) => { window.dataLayer.push({ event:"cta_click", cta:name, mode: W.open ? "booking" : "preorder" }); if (C.gaMeasurementId) gtag("event", "cta_click", { cta: name, mode: W.open ? "booking" : "preorder" }); };
 
 /* --- названия, цены --- */
