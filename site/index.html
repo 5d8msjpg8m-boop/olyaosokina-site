@@ -20,7 +20,6 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
 <script>try{var _d=new Date(),_m=_d.getMonth(),_t=_d.getDate();if((_m===10&&_t>=20)||(_m===11&&_t<=30))document.documentElement.classList.add("xmas");window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};addEventListener("error",function(e){try{gtag("event","js_error",{msg:String(e.message).slice(0,90),line:e.lineno||0})}catch(_){}})}catch(_){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1916,7 +1915,7 @@ try {
   const dust=Array.from({length:MOB?40:80},()=>[Math.random(),Math.random(),Math.random()*1.2+.3,Math.random()*6.28]);
   const rs=()=>{dpr=Math.min(MOB?1.5:2,devicePixelRatio||1);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
   rs(); new ResizeObserver(rs).observe(fig);
-  const PIT=.32; const pr=(p)=>{ const c=Math.cos(yaw), s=Math.sin(yaw); const x=p[0]*c+p[2]*s, z0=-p[0]*s+p[2]*c; const cp=Math.cos(PIT), sp=Math.sin(PIT); const y=p[1]*cp-z0*sp, z=p[1]*sp+z0*cp; p=[x,y,z]; const f=2.4/(2.4+z); const R=Math.min(W,H)*.52; return [W/2+x*R*f, H*.5+p[1]*R*f, z, f]; };
+  const PIT=.32; const pr=(p)=>{ const c=Math.cos(yaw), s=Math.sin(yaw); const x=p[0]*c+p[2]*s, z0=-p[0]*s+p[2]*c; const cp=Math.cos(PIT), sp=Math.sin(PIT); const y=p[1]*cp-z0*sp, z=p[1]*sp+z0*cp; p=[x,y,z]; const f=2.4/(2.4+Math.max(z,-1.4)); const R=Math.min(W,H)*.52; return [W/2+x*R*f, H*.5+p[1]*R*f, z, f]; };
   const col=(k)=>k<0?GOLD:F[k].c;
   const draw=()=>{
     ctx.clearRect(0,0,W,H);
@@ -2004,7 +2003,7 @@ try {
       ctx.fillStyle=`rgba(5,28,22,${on?.78:.55})`; ctx.beginPath(); ctx.roundRect?ctx.roundRect(x-tw/2,y-17,tw,25,12.5):ctx.rect(x-tw/2,y-17,tw,25); ctx.fill(); ctx.strokeStyle=`rgba(${F[k].c},${on?.6:.2})`; ctx.lineWidth=1; ctx.stroke();
       ctx.fillStyle=`rgba(${F[k].c},${on?1:.45})`; ctx.fillText(F[k].n,x,y); });
   };
-  const loop=(ts)=>{ const dt=Math.min(.05,(ts-last)/1000||0); last=ts; time+=dt; if(born<0) born=time; yaw=(RM?.5:time*.2)+ydrag; draw(); if(vis) requestAnimationFrame(loop); };
+  const loop=(ts)=>{ const dt=Math.min(.05,(ts-last)/1000||0); last=ts; time+=dt; if(born<0) born=time; yaw=(RM?.5:time*.2)+ydrag; try{ draw(); }catch(e){ ctx.globalCompositeOperation='source-over'; } if(vis) requestAnimationFrame(loop); };
   new IntersectionObserver(es=>{const v=es[0].isIntersecting; if(v&&!vis){vis=true; last=performance.now(); requestAnimationFrame(loop);} vis=v;},{threshold:.25}).observe(fig);
   if(RM){ born=-10; } draw();
   const btns=[...document.querySelectorAll(".fz")]; const sel=(k)=>{active=active===k?-1:k; btns.forEach((b,i)=>b.setAttribute("aria-pressed",i===active)); if(!vis) draw();};
@@ -2059,7 +2058,7 @@ try {
     const lab=(t,x,y,c)=>{ const tw=ctx.measureText(t).width+20; ctx.fillStyle="rgba(5,28,22,.78)"; ctx.beginPath(); ctx.roundRect?ctx.roundRect(x-tw/2,y-17,tw,25,12.5):ctx.rect(x-tw/2,y-17,tw,25); ctx.fill(); ctx.strokeStyle=`rgba(${c},.6)`; ctx.lineWidth=1; ctx.stroke(); ctx.fillStyle=`rgb(${c})`; ctx.fillText(t,x,y); };
     lab("Ваша задача",preX,cy+br+34,A); lab("Решение",postX,cy+br+34,G); lab("55 минут",cx,cy-br-22,[243,242,233]);
   };
-  const loop=(ts)=>{ const dt=Math.min(.05,(ts-last)/1000||0); last=ts; if(!RM) time+=dt; draw(); if(vis) requestAnimationFrame(loop); };
+  const loop=(ts)=>{ const dt=Math.min(.05,(ts-last)/1000||0); last=ts; if(!RM) time+=dt; try{ draw(); }catch(e){} if(vis) requestAnimationFrame(loop); };
   new IntersectionObserver(es=>{const v=es[0].isIntersecting; if(v&&!vis){vis=true; last=performance.now(); requestAnimationFrame(loop);} vis=v;}).observe(fig);
   time=1.5; draw();
  }catch(e){ console.warn("synapse",e); } })();
