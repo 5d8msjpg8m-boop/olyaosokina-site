@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#082B22">
+<title>Ваш код 2027 · Ольга Осокина</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2P975TB7ML"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2P975TB7ML',{page_title:'kod2027'});</script>
+<style>
+:root{--deep:#082B22;--forest:#164737;--gold:#E3C98A;--ivory:#F3F2E9;--soft:rgba(243,242,233,.82);--mute:rgba(243,242,233,.62);--line:rgba(243,242,233,.16);--burg:#B0405E;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#164737 0%,#082B22 60%,#051c16 100%) fixed;color:var(--ivory);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px 40px;min-height:100%;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font:500 20px var(--serif);letter-spacing:.01em}
+.top a{color:var(--mute);font:500 13px var(--sans);text-decoration:none}
+.step{flex:1;display:none;flex-direction:column;justify-content:center;padding:40px 0;animation:in .7s ease both}
+.step.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+h1{font:500 clamp(46px,13vw,64px)/1 var(--serif);margin-bottom:18px}
+h1 em{font-style:italic;color:var(--gold)}
+h2{font:500 clamp(30px,8.5vw,40px)/1.1 var(--serif);margin-bottom:26px}
+p.lead{color:var(--soft);font-size:17px;margin-bottom:30px}
+.opts{display:grid;gap:10px}
+.opt{width:100%;text-align:left;padding:17px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(243,242,233,.05);color:var(--ivory);font:500 16px/1.35 var(--sans);cursor:pointer;transition:border-color .25s,background .25s,transform .15s}
+.opt:active{transform:scale(.985)}
+.opt:hover,.opt.sel{border-color:rgba(227,201,138,.7);background:rgba(227,201,138,.1)}
+.btn{display:block;width:100%;padding:18px;border-radius:999px;border:0;background:linear-gradient(180deg,#F0DDA8,#D9B96E);color:#0b2a21;font:700 16px var(--sans);text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(227,201,138,.25)}
+.btn.ghost{background:transparent;color:var(--ivory);border:1px solid var(--line);box-shadow:none;margin-top:10px}
+.prog{display:flex;gap:6px;margin-bottom:28px}.prog i{flex:1;height:2px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--gold)}
+input{width:100%;padding:17px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(243,242,233,.05);color:var(--ivory);font:500 17px var(--sans);margin-bottom:14px;outline:none}
+input:focus{border-color:rgba(227,201,138,.7)}
+.small{color:var(--mute);font-size:13px;margin-top:14px;text-align:center}
+#forge{position:fixed;inset:0;z-index:5;pointer-events:none}
+.cardwrap{display:flex;flex-direction:column;align-items:center}
+#cardImg{width:min(78vw,330px);aspect-ratio:9/16;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(227,201,138,.35);opacity:0;transform:scale(.96);transition:opacity 1.2s ease,transform 1.2s ease;-webkit-touch-callout:default}
+#cardImg.show{opacity:1;transform:none}
+.after{width:100%;margin-top:24px;opacity:0;transition:opacity .8s .9s}
+.after.show{opacity:1}
+.hint{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(227,201,138,.1);color:var(--soft);font-size:14px;text-align:center}
+.hint.on{display:block}
+@media (prefers-reduced-motion:reduce){.step{animation:none}#cardImg,.after{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<canvas id="forge"></canvas>
+<main>
+  <div class="top"><span>Ольга Осокина</span><a href="/">На сайт</a></div>
+
+  <section class="step on" id="s0">
+    <div class="eyebrow">Новогодний ритуал</div>
+    <h1>Ваш код <em>2027</em></h1>
+    <p class="lead">Три вопроса о вас и вашем деле. В ответ — личное послание на следующий год и формат, с которого стоит начать.</p>
+    <button class="btn" data-go="1">Начать</button>
+    <p class="small">Около минуты. Ответы видите только вы.</p>
+  </section>
+
+  <section class="step" id="s1">
+    <div class="prog"><i class="on"></i><i></i><i></i><i></i></div>
+    <h2>Где вы сейчас?</h2>
+    <div class="opts" data-q="where">
+      <button class="opt" data-v="motor">Бизнес держится на мне</button>
+      <button class="opt" data-v="level">Чувствую, что пора на следующий уровень</button>
+      <button class="opt" data-v="path">Идей много, а своего пути не вижу</button>
+      <button class="opt" data-v="legacy">Строю то, что останется после меня</button>
+    </div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <h2>Что сильнее всего забирает силы?</h2>
+    <div class="opts" data-q="drain">
+      <button class="opt" data-v="ops">Операционка и ручное управление</button>
+      <button class="opt" data-v="people">Люди и команда</button>
+      <button class="opt" data-v="fog">Неопределённость: куда идти дальше</button>
+      <button class="opt" data-v="ai">AI вокруг, а системы нет</button>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <h2>Масштаб вашего дела?</h2>
+    <div class="opts" data-q="scale">
+      <button class="opt" data-v="s">Выручка до $1 млн в год</button>
+      <button class="opt" data-v="m">От $1 до $10 млн</button>
+      <button class="opt" data-v="l">Больше $10 млн</button>
+      <button class="opt" data-v="x">Пока в найме или на старте</button>
+    </div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <h2>Как вас подписать на карточке?</h2>
+    <input id="name" maxlength="24" placeholder="Ваше имя" autocomplete="given-name">
+    <button class="btn" id="make">Собрать мой код</button>
+    <p class="small">Можно оставить пустым.</p>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="cardwrap">
+      <img id="cardImg" alt="Ваш код 2027">
+      <div class="after" id="after">
+        <button class="btn" id="share">Поделиться в сторис</button>
+        <div class="hint" id="hint">Нажмите на карточку и удерживайте → «Сохранить в Фото». Затем добавьте её в сторис.</div>
+        <a class="btn ghost" id="toEva" target="_blank" rel="noopener">Отправить мой код Еве</a>
+        <p class="small" id="fmtLine"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ===== настройки ===== */
+const AI_ENDPOINT = "";            // сюда подключится AI (Cloudflare Worker); пусто = библиотека фраз
+const ASSISTANT = "eva_artim";
+const SRC = new URLSearchParams(location.search).get("utm_source") || "site";
+
+/* ===== библиотека посланий ===== */
+const CODES = {
+  motor:  {word:"Свобода",   fmt:"Анатомия свободы"},
+  level:  {word:"Активация", fmt:"Клеточный цикл лидера"},
+  path:   {word:"Ясность",   fmt:"Стратегия 2027"},
+  legacy: {word:"Наследие",  fmt:"Наследие"}
+};
+const OPEN = {
+  motor:["Ваш бизнес уже доказал, что вы можете всё. 2027 — год, когда он докажет, что может без вас.",
+         "Вы были мотором достаточно долго. Пора стать архитектором системы, которая едет сама."],
+  level:["Ваш потенциал давно больше той жизни, которую вы проживаете. 2027 открывает следующий уровень.",
+         "Внутри вас уже есть версия, которая играет в другую лигу. Ей нужен только код доступа."],
+  path: ["Сила есть, направлений много. 2027 — год, когда из них останется одно, но ваше.",
+         "Вы не потерялись. Вы на точке сборки, и с неё начинается лучшая глава."],
+  legacy:["Вы строите то, что переживёт вас. 2027 — год, когда это станет кодом, а не намерением.",
+          "Наследие — не то, что остаётся в отчётах. Это то, что продолжает расти, когда вас нет в комнате."]
+};
+const MID = {
+  ops:   ["Ваш ресурс — решения, а не ручное управление.","Энергия вернётся, когда операционка перестанет проходить через вас."],
+  people:["Сильная команда начинается с ясного кода решений, который она понимает без вас.","Люди растут там, где основатель задаёт смысл, а не контролирует шаги."],
+  fog:   ["Ясность приходит не из количества идей, а из одного точного выбора.","Неопределённость — не враг. Это сырьё для стратегии."],
+  ai:    ["AI масштабирует действия. Направление по-прежнему задаёте вы.","Технологии должны усиливать вашу природу, а не истощать её."]
+};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function libraryMessage(A){
+  return pick(OPEN[A.where]) + " " + pick(MID[A.drain]);
+}
+function chooseFormat(A){
+  let f = CODES[A.where].fmt;
+  if ((A.scale==="s"||A.scale==="x") && (f==="Анатомия свободы"||f==="Наследие")) f = "Стратегия 2027";
+  return f;
+}
+async function getMessage(A){
+  if (!AI_ENDPOINT) return libraryMessage(A);
+  try{
+    const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), 5000);
+    const r = await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(A),signal:ctl.signal});
+    clearTimeout(t); const j = await r.json();
+    if (j && j.message && j.message.length < 260) return j.message;
+  }catch(e){}
+  return libraryMessage(A);
+}
+
+/* ===== шаги ===== */
+const A = {};
+const $ = s=>document.querySelector(s);
+function go(n){ document.querySelectorAll(".step").forEach(s=>s.classList.remove("on")); $("#s"+n).classList.add("on"); window.scrollTo(0,0); }
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ gtag("event","kod_start",{src:SRC}); go(+b.dataset.go); });
+document.querySelectorAll(".opts").forEach((box,i)=>box.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{
+  box.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); o.classList.add("sel");
+  A[box.dataset.q]=o.dataset.v; gtag("event","kod_answer",{q:box.dataset.q,v:o.dataset.v});
+  setTimeout(()=>go(i+2), 260);
+}));
+
+/* ===== карточка 1080×1920 ===== */
+function wrap(ctx, text, maxW){
+  const words=text.split(" "), lines=[]; let line="";
+  for(const w of words){ const t=line?line+" "+w:w; if(ctx.measureText(t).width>maxW && line){lines.push(line); line=w;} else line=t; }
+  if(line) lines.push(line); return lines;
+}
+async function drawCard(code, msg, fmt, name){
+  await document.fonts.load('500 120px "Cormorant Garamond"'); await document.fonts.load('italic 400 60px "Cormorant Garamond"'); await document.fonts.load('600 30px Manrope');
+  const W=1080,H=1920,c=document.createElement("canvas"); c.width=W;c.height=H; const x=c.getContext("2d");
+  const g=x.createRadialGradient(W/2,300,50,W/2,900,1400); g.addColorStop(0,"#1d5a46"); g.addColorStop(.55,"#0b3428"); g.addColorStop(1,"#051c16");
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  // звёздная пыль
+  for(let i=0;i<260;i++){ const r=Math.random()*2.4+.4; x.globalAlpha=Math.random()*.7+.15; x.fillStyle=Math.random()<.7?"#E3C98A":"#F3F2E9"; x.beginPath(); x.arc(Math.random()*W,Math.random()*H,r,0,7); x.fill(); }
+  x.globalAlpha=1;
+  // рамка
+  x.strokeStyle="rgba(227,201,138,.55)"; x.lineWidth=2; x.strokeRect(60,60,W-120,H-120);
+  x.strokeStyle="rgba(227,201,138,.2)"; x.strokeRect(78,78,W-156,H-156);
+  x.textAlign="center"; x.fillStyle="#E3C98A";
+  x.font='600 30px Manrope'; x.letterSpacing="10px"; x.fillText("ВАШ КОД 2027", W/2, 300); x.letterSpacing="0px";
+  if(name){ x.fillStyle="rgba(243,242,233,.75)"; x.font='italic 400 56px "Cormorant Garamond"'; x.fillText(name+",", W/2, 400); }
+  // слово-код с золотым градиентом
+  const gg=x.createLinearGradient(0,520,0,720); gg.addColorStop(0,"#FFF3CF"); gg.addColorStop(.5,"#E3C98A"); gg.addColorStop(1,"#B8924A");
+  x.fillStyle=gg; x.font='500 '+(code.length>8?150:180)+'px "Cormorant Garamond"'; x.shadowColor="rgba(227,201,138,.45)"; x.shadowBlur=40; x.fillText(code, W/2, 700); x.shadowBlur=0;
+  // ёлочка-разделитель
+  x.strokeStyle="rgba(227,201,138,.6)"; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-160,800); x.lineTo(W/2-30,800); x.moveTo(W/2+30,800); x.lineTo(W/2+160,800); x.stroke();
+  x.fillStyle="#E3C98A"; x.beginPath(); x.moveTo(W/2,778); x.lineTo(W/2+16,812); x.lineTo(W/2-16,812); x.fill();
+  // послание
+  x.fillStyle="#F3F2E9"; let fs=62; x.font='400 '+fs+'px "Cormorant Garamond"';
+  let lines=wrap(x,msg,W-240); if(lines.length>6){ fs=54; x.font='400 '+fs+'px "Cormorant Garamond"'; lines=wrap(x,msg,W-240); }
+  let y=900; for(const l of lines){ x.fillText(l,W/2,y); y+=fs*1.3; }
+  // формат
+  y=Math.max(y+50,1360);
+  x.fillStyle="rgba(243,242,233,.6)"; x.font='600 26px Manrope'; x.letterSpacing="6px"; x.fillText("ВАШ ФОРМАТ НА 2027", W/2, y); x.letterSpacing="0px";
+  x.fillStyle="#E3C98A"; x.font='italic 400 64px "Cormorant Garamond"'; x.fillText("«"+fmt+"»", W/2, y+80);
+  // подпись
+  x.fillStyle="rgba(243,242,233,.85)"; x.font='500 44px "Cormorant Garamond"'; const sy=Math.max(y+190,1600); x.fillText("Ольга Осокина · Генетика капитала", W/2, sy);
+  x.fillStyle="rgba(243,242,233,.55)"; x.font='600 28px Manrope'; x.fillText("olyaosokina.net", W/2, sy+56);
+  return c;
+}
+
+/* ===== золотая пыль собирается в карточку ===== */
+function forge(done){
+  const cv=$("#forge"), x=cv.getContext("2d"), d=Math.min(devicePixelRatio,2);
+  cv.width=innerWidth*d; cv.height=innerHeight*d; x.scale(d,d);
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(reduce){ done(); return; }
+  const cw=Math.min(innerWidth*.78,330), ch=cw*16/9, cx=innerWidth/2, cy=Math.min(innerHeight*.45, 40+ch/2+60);
+  const N=innerWidth<500?320:520, P=[];
+  for(let i=0;i<N;i++){
+    const edge=Math.random(); let tx,ty; // цели по периметру карточки и внутри
+    if(edge<.6){ const t=Math.random()*2*(cw+ch); if(t<cw){tx=cx-cw/2+t;ty=cy-ch/2}else if(t<cw+ch){tx=cx+cw/2;ty=cy-ch/2+(t-cw)}else if(t<2*cw+ch){tx=cx+cw/2-(t-cw-ch);ty=cy+ch/2}else{tx=cx-cw/2;ty=cy+ch/2-(t-2*cw-ch)} }
+    else { tx=cx+(Math.random()-.5)*cw*.8; ty=cy+(Math.random()-.5)*ch*.8; }
+    const a=Math.random()*7, r=Math.max(innerWidth,innerHeight)*(.6+Math.random()*.5);
+    P.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,tx,ty,s:Math.random()*1.8+.6,dl:Math.random()*.35});
+  }
+  const T=1900, t0=performance.now(); let fired=false;
+  (function f(now){
+    const k=(now-t0)/T; x.clearRect(0,0,innerWidth,innerHeight);
+    for(const p of P){ let e=Math.min(1,Math.max(0,(k-p.dl)/(1-p.dl))); e=1-Math.pow(1-e,3);
+      const px=p.x+(p.tx-p.x)*e, py=p.y+(p.ty-p.y)*e + Math.sin((now/300)+p.s*9)*(1-e)*14;
+      x.globalAlpha=k>1?Math.max(0,1-(k-1)*2.5):.9; x.fillStyle=p.s>1.6?"#FFF3CF":"#E3C98A"; x.beginPath(); x.arc(px,py,p.s,0,7); x.fill(); }
+    if(k>.92 && !fired){ fired=true; done(); }
+    if(k<1.45) requestAnimationFrame(f); else x.clearRect(0,0,innerWidth,innerHeight);
+  })(t0);
+}
+
+/* ===== сборка ===== */
+let cardBlob=null;
+$("#make").onclick=async()=>{
+  const name=$("#name").value.trim().slice(0,24);
+  $("#make").disabled=true; $("#make").textContent="Собираю…";
+  const code=CODES[A.where].word, fmt=chooseFormat(A);
+  const msg=await getMessage({...A,name});
+  const c=await drawCard(code,msg,fmt,name);
+  cardBlob=await new Promise(r=>c.toBlob(r,"image/png"));
+  $("#cardImg").src=URL.createObjectURL(cardBlob);
+  go(5);
+  $("#fmtLine").textContent="Ассистент Ева подскажет, как начать «"+fmt+"».";
+  const text="Здравствуйте, Ева! Мой код 2027 — «"+code+"». Хочу обсудить «"+fmt+"». ["+SRC+"/kod]";
+  $("#toEva").href="https://t.me/"+ASSISTANT+"?text="+encodeURIComponent(text);
+  gtag("event","kod_complete",{code,fmt,scale:A.scale});
+  forge(()=>{ $("#cardImg").classList.add("show"); $("#after").classList.add("show"); });
+};
+$("#share").onclick=async()=>{
+  const file=new File([cardBlob],"kod-2027.png",{type:"image/png"});
+  gtag("event","kod_share",{});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file],title:"Мой код 2027"}); return; }catch(e){ if(e.name==="AbortError") return; }
+  }
+  $("#hint").classList.add("on");
+};
+$("#toEva").addEventListener("click",()=>gtag("event","kod_send",{src:SRC}));
+
+/* ===== тихий снег на фоне ===== */
+(function(){ const cv=$("#sky"),x=cv.getContext("2d"); let W,H,F=[]; const d=Math.min(devicePixelRatio,1.5);
+  function rs(){W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);F=Array.from({length:W<500?40:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.35+.15}))}
+  rs(); addEventListener("resize",rs);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  let last=0; (function f(t){ requestAnimationFrame(f); if(t-last<33||document.hidden) return; last=t; x.clearRect(0,0,W,H);
+    for(const p of F){ p.y+=p.v; p.x+=Math.sin(t/2000+p.r)*.2; if(p.y>H+4){p.y=-4;p.x=Math.random()*W} x.globalAlpha=.55; x.fillStyle="#F3F2E9"; x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); } })(0);
+})();
+</script>
+</body>
+</html>
