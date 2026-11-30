@@ -1247,7 +1247,7 @@ const toast = $("#toast"); let tt;
 function say(t){ toast.textContent = t; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove("show"), 3200); }
 function wire(a, text, name){
   a.href = tg(text); a.target = "_blank"; a.rel = "noopener";
-  a.addEventListener("click", () => track(name));
+  a.addEventListener("click", () => { track(name); try{ const F={cta_a:"strategiya_2027",cta_b:"cikl_lidera",cta_c:"anatomiya_svobody",cta_d:"nasledie",cta_general:"vybor_formata",assistant_float:"assistent",test:"diagnostika"}; const p={format:F[name]||name}; window.dataLayer.push(Object.assign({event:"booking_click"},p)); if (C.gaMeasurementId) gtag("event","booking_click",p); }catch(e){} });
 }
 const MSG = {
   a: () => W.open ? `Здравствуйте! Хочу записаться на ${FULL.a}.` : `Здравствуйте! Хочу записаться на ${FULL.a} в ближайшее окно записи.`,
