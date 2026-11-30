@@ -1285,6 +1285,40 @@ try {
 /* --- обложки тарифов заполняют карточку целиком --- */
 try { $$(".card .cv svg").forEach(v => v.setAttribute("preserveAspectRatio","xMidYMid slice")); } catch(e){}
 
+/* --- бегущая строка на телефоне: рисуется на холсте, Safari её не теряет --- */
+try {
+  const TKA = document.querySelector(".ticker"), TKT = document.getElementById("tkTrack");
+  if (TKA && TKT && matchMedia("(hover:none)").matches){
+    const cv = document.createElement("canvas"); cv.setAttribute("aria-hidden","true");
+    cv.style.cssText = "display:block;width:100%;height:34px";
+    TKT.style.display = "none"; TKA.appendChild(cv);
+    const cx = cv.getContext("2d"); if (!cx) throw new Error("canvas unavailable");
+    const dpr = Math.min(2, devicePixelRatio || 1); let W = 0, H = 34, off = 0, last = 0, acc = 0;
+    const rs = () => { W = TKA.clientWidth || innerWidth; cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); };
+    rs(); addEventListener("resize", rs, { passive:true });
+    const tree = (x, y) => { cx.save(); cx.translate(x, y); const g = cx.createLinearGradient(0,-9,0,9); g.addColorStop(0,"#FFF1C4"); g.addColorStop(.3,"#9FE3C4"); g.addColorStop(1,"#3FA37E"); cx.fillStyle = g;
+      cx.beginPath(); cx.moveTo(0,-6); cx.lineTo(5,0); cx.lineTo(2.5,0); cx.lineTo(6.5,5); cx.lineTo(-6.5,5); cx.lineTo(-2.5,0); cx.lineTo(-5,0); cx.closePath(); cx.fill();
+      cx.fillRect(-1,5,2,3); cx.fillStyle = "#FFF1C4"; cx.beginPath(); cx.arc(0,-8,1.6,0,6.283); cx.fill(); cx.restore(); };
+    const F1 = '500 13.5px Manrope, "Helvetica Neue", Arial, sans-serif', F2 = '600 13.5px Manrope, "Helvetica Neue", Arial, sans-serif';
+    const draw = () => {
+      const src = TKT.querySelector(".tk-t"); const t1 = (src && src.textContent) || "Окно записи на личную работу открыто";
+      const t2 = "Проинвестировать в себя";
+      cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H); cx.textBaseline = "middle";
+      cx.font = F1; const w1 = cx.measureText(t1).width; cx.font = F2; const w2 = cx.measureText(t2).width;
+      const seg = 28 + w1 + 14 + w2 + 14 + 14 + 28;
+      if (off <= -seg) off += seg;
+      for (let x = off; x < W; x += seg){
+        let p = x + 28; cx.font = F1; cx.fillStyle = "#FFE9EF"; cx.fillText(t1, p, H/2);
+        p += w1 + 14; cx.font = F2; cx.fillStyle = "#FFFFFF"; cx.fillText(t2, p, H/2);
+        cx.fillStyle = "rgba(255,200,215,.6)"; cx.fillRect(p, H/2 + 9, w2, 1);
+        p += w2 + 14 + 7; tree(p, H/2);
+      }
+    };
+    const loop = ts => { requestAnimationFrame(loop); if (document.hidden) { last = ts; return; } const dt = Math.min(.1, (ts - last)/1000 || 0); last = ts; acc += dt; if (acc < 1/40) return; off -= 32*acc; acc = 0; draw(); };
+    requestAnimationFrame(loop);
+  }
+} catch(e){ console.warn("бегущая строка (холст)", e); const t = document.getElementById("tkTrack"); if (t) t.style.display = ""; }
+
 /* --- статус --- */
 const WY = W.year + 1;
 $("#n1").textContent = `Окно записи на личную работу на ${WY} год открыто`;
