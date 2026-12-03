@@ -706,7 +706,10 @@ a.lg2:hover{background:linear-gradient(170deg,rgba(227,201,138,.16),rgba(20,50,4
 @media(max-width:560px){.track-tabs button{flex:1 1 100%;font-size:13.5px;line-height:1.3}}
 .track-tabs button[aria-selected=true]{color:#0b2a21;background:linear-gradient(180deg,#F0DDA8,#D9B96E);box-shadow:none}
 .price.has-up{display:inline-flex;flex-direction:column;align-items:flex-end;gap:5px;white-space:normal}
-.price .p-up{font:500 12px/1.3 var(--sans);letter-spacing:.02em;color:var(--soft);white-space:nowrap}
+.price .p-up{display:flex;flex-direction:column;align-items:inherit;gap:6px;font:500 12px/1.3 var(--sans);letter-spacing:.02em;white-space:nowrap}
+.price .p-up i{font-style:normal;color:var(--soft)}
+.price .p-up em{font-style:normal;color:#E3C98A;padding:5px 12px;border-radius:999px;border:1px solid rgba(227,201,138,.55);background:linear-gradient(180deg,rgba(240,221,168,.18),rgba(240,221,168,.05))}
+.price .p-up b{font-weight:700;color:#F6E7BE;font-size:14px;margin-left:2px}
 .ttl .price.has-up{align-items:flex-start}
 .save{display:inline-block;margin:12px auto 0;padding:8px 16px;border-radius:999px;font:600 13px/1.2 var(--sans);letter-spacing:.02em;color:#FFF2DC;background:linear-gradient(180deg,rgba(176,64,94,.55),rgba(120,30,55,.55));border:1px solid rgba(240,221,168,.35)}
 .save b{color:#F0DDA8;font-weight:700}
@@ -1253,7 +1256,7 @@ const num = v => +String(v).replace(/[^0-9]/g,"");
 const usd = n => "$" + n.toLocaleString("en-US");
 $$("[data-price]").forEach(el => { const k = el.dataset.price;
   if (!PRE) { el.textContent = C.pricesLater[k]; return; }
-  el.innerHTML = '<span class="p-now">' + C.prices[k] + '</span><span class="p-up">до 18 декабря · далее ' + C.pricesLater[k] + '</span>';
+  el.innerHTML = '<span class="p-now">' + C.prices[k] + '</span><span class="p-up"><i>до 18 декабря</i><em>с 18 декабря <b>' + C.pricesLater[k] + '</b></em></span>';
   el.classList.add("has-up");
 });
 $$("[data-price-plain]").forEach(el => el.textContent = (PRE ? C.prices : C.pricesLater)[el.dataset.pricePlain]);
