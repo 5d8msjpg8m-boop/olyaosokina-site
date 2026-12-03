@@ -705,6 +705,15 @@ a.lg2:hover{background:linear-gradient(170deg,rgba(227,201,138,.16),rgba(20,50,4
 .track-tabs button{min-height:44px;padding:10px 18px;border-radius:999px;border:0;font:600 14px var(--sans);color:var(--soft);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer;transition:background .2s,color .2s}
 @media(max-width:560px){.track-tabs button{flex:1 1 100%;font-size:13.5px;line-height:1.3}}
 .track-tabs button[aria-selected=true]{color:#0b2a21;background:linear-gradient(180deg,#F0DDA8,#D9B96E);box-shadow:none}
+.price.has-up{display:inline-flex;flex-direction:column;align-items:flex-end;gap:5px;white-space:normal}
+.price .p-up{font:500 12px/1.3 var(--sans);letter-spacing:.02em;color:var(--soft);white-space:nowrap}
+.ttl .price.has-up{align-items:flex-start}
+.save{display:inline-block;margin:12px auto 0;padding:8px 16px;border-radius:999px;font:600 13px/1.2 var(--sans);letter-spacing:.02em;color:#FFF2DC;background:linear-gradient(180deg,rgba(176,64,94,.55),rgba(120,30,55,.55));border:1px solid rgba(240,221,168,.35)}
+.save b{color:#F0DDA8;font-weight:700}
+.price-up{grid-column:1/-1;justify-self:center;margin:18px auto 0;max-width:560px;padding:14px 22px;border-radius:18px;text-align:center;font:500 15px/1.45 var(--sans);color:#F3F2E9;background:linear-gradient(180deg,rgba(240,221,168,.14),rgba(240,221,168,.05));border:1px solid rgba(240,221,168,.4)}
+.price-up .pu-t{display:block;font:600 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#E3C98A;margin-bottom:8px}
+.price-up b{color:#F0DDA8;font-weight:700;white-space:nowrap}
+.fmt-up{margin:14px auto 0;max-width:640px;text-align:center;font:500 15px/1.5 var(--sans);color:#F0DDA8}
 </style>
 </head>
 <body>
@@ -743,6 +752,7 @@ a.lg2:hover{background:linear-gradient(170deg,rgba(227,201,138,.16),rgba(20,50,4
         <div class="tg" role="timer" aria-live="off"><div><b id="tD">0</b><span>дней</span></div><div><b id="tH">00</b><span>часов</span></div><div><b id="tM">00</b><span>минут</span></div><div><b id="tS">00</b><span>секунд</span></div></div>
         <p class="tf" id="tFoot">Окно записи: 4–30 декабря</p>
       </div>
+      <p class="price-up" id="priceUp"><span class="pu-t">Цены первого окна</span>До 18 декабря действуют цены первого окна: запись сейчас экономит до <b>$11,000</b>. До повышения цен осталось <b id="puLeft">—</b>.</p>
       <div class="w-cta"><a class="btn btn-main btn-xl" href="#formats" data-track="window_formats">Выбрать формат работы</a></div>
     </div>
   </div>
@@ -754,6 +764,7 @@ a.lg2:hover{background:linear-gradient(170deg,rgba(227,201,138,.16),rgba(20,50,4
     <p class="label">Личная работа на 2027 год · один формат на выбор</p>
     <h2 style="margin-inline:auto;max-width:22ch">Инвестиция в ваш долгоиграющий актив, который перерастает в&nbsp;наследие</h2>
     <p class="lead" style="margin-bottom:10px">Это не про «ещё одну консультацию». Мышление, решения и капитал здесь складываются в один актив. Он работает на вас годами, растёт вместе с вами и со временем становится вашим наследием. У каждого формата своя глубина погружения*.</p>
+    <p class="fmt-up pre-up">Цены ниже действуют до 18 декабря. С 18 декабря стоимость всех форматов вырастет.</p>
     <p class="star">* На «Стратегию 2027» и «Клеточный цикл лидера» можно записаться сразу. «Анатомия свободы» и «Наследие» начинаются с короткого разговора с ассистентом, для них возможна оплата частями.</p>
     </div>
     <div class="cards">
@@ -936,7 +947,7 @@ a.lg2:hover{background:linear-gradient(170deg,rgba(227,201,138,.16),rgba(20,50,4
   <div class="wrap prod">
     <div class="cover glass">
       <div class="cv" data-cover="a"></div>
-      <div class="ttl"><p class="eng">PERSONAL STRATEGY 2027 · ONLINE 1:1</p><h2 data-name="a"></h2><p class="tag">Увидеть то, что меняет всё остальное.</p><div class="row"><span class="price" data-price="a"></span><span class="nowrap" style="color:var(--soft)">55 минут</span></div><p class="pf-start">Дату старта, время встреч и часовой пояс согласуем индивидуально, чтобы было удобно обеим сторонам.</p></div>
+      <div class="ttl"><p class="eng">PERSONAL STRATEGY 2027 · ONLINE 1:1</p><h2 data-name="a"></h2><p class="tag">Увидеть то, что меняет всё остальное.</p><div class="row"><span class="price" data-price="a"></span><span class="nowrap" style="color:var(--soft)">55 минут</span></div><p class="save pre-up">Выгода <b data-save="a"></b> при записи до 18 декабря</p><p class="pf-start">Дату старта, время встреч и часовой пояс согласуем индивидуально, чтобы было удобно обеим сторонам.</p></div>
     </div>
     <div class="txt">
       
@@ -966,7 +977,7 @@ a.lg2:hover{background:linear-gradient(170deg,rgba(227,201,138,.16),rgba(20,50,4
   <div class="wrap prod">
     <div class="cover glass">
       <div class="cv" data-cover="b"></div>
-      <div class="ttl"><p class="eng">INTELLIGENCE CYCLE · 4 ВСТРЕЧИ</p><h2 data-name="b"></h2><p class="tag">Вспомнить себя не значит вернуться в прошлое.</p><div class="row"><span class="price" data-price="b"></span><span class="nowrap" style="color:var(--soft)">28 дней</span></div><p class="pf-start">Дату старта, время встреч и часовой пояс согласуем индивидуально, чтобы было удобно обеим сторонам.</p></div>
+      <div class="ttl"><p class="eng">INTELLIGENCE CYCLE · 4 ВСТРЕЧИ</p><h2 data-name="b"></h2><p class="tag">Вспомнить себя не значит вернуться в прошлое.</p><div class="row"><span class="price" data-price="b"></span><span class="nowrap" style="color:var(--soft)">28 дней</span></div><p class="save pre-up">Выгода <b data-save="b"></b> при записи до 18 декабря</p><p class="pf-start">Дату старта, время встреч и часовой пояс согласуем индивидуально, чтобы было удобно обеим сторонам.</p></div>
     </div>
     <div class="txt">
       
@@ -1003,7 +1014,7 @@ a.lg2:hover{background:linear-gradient(170deg,rgba(227,201,138,.16),rgba(20,50,4
   <div class="wrap prod">
     <div class="cover glass">
       <div class="cv" data-cover="c"></div>
-      <div class="ttl"><p class="eng">PRIVATE CAPITAL ADVISORY</p><h2 data-name="c"></h2><p class="tag">Создавать не только прибыль. Создавать долгосрочную стоимость.</p><div class="row"><span class="price" data-price="c"></span><span class="nowrap" style="color:var(--soft)">3 месяца</span></div><p class="pf-start">Старт после короткого разговора с ассистентом · возможна оплата частями. Дату старта, время встреч и часовой пояс согласуем индивидуально, чтобы было удобно обеим сторонам.</p></div>
+      <div class="ttl"><p class="eng">PRIVATE CAPITAL ADVISORY</p><h2 data-name="c"></h2><p class="tag">Создавать не только прибыль. Создавать долгосрочную стоимость.</p><div class="row"><span class="price" data-price="c"></span><span class="nowrap" style="color:var(--soft)">3 месяца</span></div><p class="save pre-up">Выгода <b data-save="c"></b> при записи до 18 декабря</p><p class="pf-start">Старт после короткого разговора с ассистентом · возможна оплата частями. Дату старта, время встреч и часовой пояс согласуем индивидуально, чтобы было удобно обеим сторонам.</p></div>
     </div>
     <div class="txt">
       <p class="lead"><span data-name="c"></span> — три месяца личной работы о свободе вашего выражения. Мы раскрываем вашу суть и превращаем её в дорогостоящий актив: личный бренд и проект, которые выводят вас в 0,01% мира и закладывают стратегию единорога (компании стоимостью от $1 млрд). Если у вас уже есть проект и команда, вы находите, где ваше участие создаёт наибольшую стоимость, и выходите из перенапряжения. Если вы только создаёте личный бренд и продукт, с моей поддержкой вы собираете их с нуля и выводите на рынок.</p>
@@ -1035,7 +1046,7 @@ a.lg2:hover{background:linear-gradient(170deg,rgba(227,201,138,.16),rgba(20,50,4
   <div class="wrap prod">
     <div class="cover glass prem-cover">
       <div class="cv" data-cover="d"></div>
-      <div class="ttl"><p class="eng" style="color:var(--gold)">PREMIUM ADVISORY · 5 + 1 МЕСЯЦ</p><h2 data-name="d"></h2><p class="tag">Создать то, что продолжает расти после вас.</p><div class="row"><span class="price" data-price="d" style="color:#FFF2DC"></span><span class="nowrap" style="color:var(--soft)">5 + 1 месяц</span></div><p class="pf-start">Старт после короткого разговора с ассистентом · возможна оплата частями. Дату старта, время встреч и часовой пояс согласуем индивидуально, чтобы было удобно обеим сторонам.</p></div>
+      <div class="ttl"><p class="eng" style="color:var(--gold)">PREMIUM ADVISORY · 5 + 1 МЕСЯЦ</p><h2 data-name="d"></h2><p class="tag">Создать то, что продолжает расти после вас.</p><div class="row"><span class="price" data-price="d" style="color:#FFF2DC"></span><span class="nowrap" style="color:var(--soft)">5 + 1 месяц</span></div><p class="save pre-up">Выгода <b data-save="d"></b> при записи до 18 декабря</p><p class="pf-start">Старт после короткого разговора с ассистентом · возможна оплата частями. Дату старта, время встреч и часовой пояс согласуем индивидуально, чтобы было удобно обеим сторонам.</p></div>
     </div>
     <div class="txt">
       <p class="limit-big">На 2027 год в «Наследие» только одно место, потому что в этом формате я полностью погружаюсь в вас, вашу команду и ваш проект.</p>
@@ -1067,13 +1078,13 @@ a.lg2:hover{background:linear-gradient(170deg,rgba(227,201,138,.16),rgba(20,50,4
   <div class="wrap">
     <div class="intro"><p class="label">Частые вопросы</p><h2>Прежде чем записаться</h2></div>
     <div class="faq">
-      <details class="glass"><summary>Чем отличаются четыре формата?</summary><p>Глубиной погружения в ваш проект. «Стратегия 2027» ($3,500): сессия 1:1 на 55 минут и запись встречи, к которой можно вернуться в любой момент. «Клеточный цикл лидера» ($11,111): 28 дней, 4 личные встречи и AI-ювелир между ними. «Анатомия свободы» ($35,333): 3 месяца еженедельной работы лично с вами и вашей командой. «Наследие» ($77,000): 5 месяцев работы с вами, вашей командой и при необходимости моей, плюс месяц сопровождения.</p></details>
+      <details class="glass"><summary>Чем отличаются четыре формата?</summary><p>Глубиной погружения в ваш проект. «Стратегия 2027» (<span data-price-plain="a"></span>): сессия 1:1 на 55 минут и запись встречи, к которой можно вернуться в любой момент. «Клеточный цикл лидера» (<span data-price-plain="b"></span>): 28 дней, 4 личные встречи и AI-ювелир между ними. «Анатомия свободы» (<span data-price-plain="c"></span>): 3 месяца еженедельной работы лично с вами и вашей командой. «Наследие» (<span data-price-plain="d"></span>): 5 месяцев работы с вами, вашей командой и при необходимости моей, плюс месяц сопровождения.</p></details>
       <details class="glass"><summary>Как понять, какой формат мой?</summary><p>Нужен ясный план на год — «Стратегия 2027». Хотите пересобрать мышление и вкус к жизни или навести порядок в маркетинге и команде — «Клеточный цикл лидера». Весь бизнес держится на вас, или вы создаёте бренд и продукт с нуля и хотите вывести их на рынок — «Анатомия свободы». Строите то, что будет расти после вас, — «Наследие». Если сомневаетесь, напишите ассистенту: он поможет выбрать по вашему запросу.</p></details>
       <details class="glass"><summary>У меня ещё нет бизнеса. Мне подойдёт?</summary><p>Да. В каждом формате есть два пути: для тех, у кого уже есть проект и команда, и для тех, кто только ищет своё дело или создаёт бренд и продукт с нуля. Выберите свою ситуацию в описании формата, и вы увидите, как пойдёт работа именно у вас.</p></details>
       <details class="glass"><summary>Чем это отличается от коучинга, консалтинга или советов AI?</summary><p>AI сегодня есть у всех, и вашим конкурентам он даёт те же ответы, что и вам. Здесь работа строится на знаниях, которых у модели нет: на исследованиях биологического интеллекта в нашей лаборатории, взгляде инвестора и опыте предпринимателя. Мы соединяем ваше мышление, решения и капитал в один актив. Это не психотерапия и не медицинская диагностика: медицинские и генетические сведения не собираются.</p></details>
       <details class="glass"><summary>Работаете ли вы с моей командой?</summary><p>Да, в «Анатомии свободы» и «Наследии». Это погружение в ваши чаты, процессы и систему, а не только встречи. В «Наследии» при необходимости подключается и моя команда. «Стратегия 2027» и «Клеточный цикл лидера» проходят лично с вами.</p></details>
       <details class="glass"><summary>Что такое AI-ювелир?</summary><p>Ваш персональный AI между встречами: помогает переводить сложное на простой язык, разбирать мысли, держать фокус и внедрять решения. Он есть в «Клеточном цикле лидера» и «Наследии».</p></details>
-      <details class="glass"><summary>Почему записываться сейчас, если работа начнётся в 2027 году?</summary><p>Окно записи открывается раз в год, с 4 по 30 декабря, и мест в глубоких форматах немного: три в «Анатомии свободы» и одно в «Наследии». До 30 декабря вы фиксируете место оплатой, а начинаете в удобную дату 2027 года. После 30 декабря окно закроется, и запись будет только в лист ожидания на следующий год.</p></details>
+      <details class="glass"><summary>Почему записываться сейчас, если работа начнётся в 2027 году?</summary><p>Окно записи открывается раз в год, с 4 по 30 декабря, и мест в глубоких форматах немного: три в «Анатомии свободы» и одно в «Наследии». До 30 декабря вы фиксируете место оплатой, а начинаете в удобную дату 2027 года.<span class="pre-up"> А до 18 декабря действуют цены первого окна: с 18 декабря стоимость вырастет, например «Наследие» будет стоить $88,000 вместо $77,000.</span> После 30 декабря окно закроется, и запись будет только в лист ожидания на следующий год.</p></details>
       <details class="glass"><summary>Как выбираются дата старта и время встреч?</summary><p>Индивидуально с каждым клиентом. Дату старта, расписание встреч и часовой пояс мы согласуем лично, чтобы было удобно обеим сторонам.</p></details>
       <details class="glass"><summary>Как оплатить и можно ли частями?</summary><p>Валюту и способ оплаты ассистент согласует с вами лично. Для «Анатомии свободы» и «Наследия» возможна оплата частями. Оплата фиксирует ваше место в окне записи.</p></details>
       <details class="glass"><summary>Почему «Анатомия свободы» и «Наследие» начинаются с разговора?</summary><p>Это глубокая работа с вами и вашим проектом на несколько месяцев. Короткий разговор с ассистентом помогает честно понять, подходит ли формат вашей задаче, ещё до того, как вы инвестируете.</p></details>
@@ -1190,7 +1201,9 @@ window.SITE_CONFIG = {
   assistant: "eva_artim",
   testAppUrl: "https://t.me/sila_voli_app_bot/app",                       // НЕ ПРЕДОСТАВЛЕНО: ссылка на Telegram App (20 индексов)
   names: { a: "Стратегия 2027", b: "Клеточный цикл лидера", c: "Анатомия свободы", d: "Наследие" }, // рабочие названия форматов
-  prices: { a: "$3,500", b: "$11,111", c: "$35,333", d: "$77,000" },
+  prices: { a: "$3,500", b: "$11,111", c: "$35,333", d: "$77,000" },       // цены первого окна (до 18 декабря)
+  pricesLater: { a: "$5,555", b: "$13,300", c: "$44,000", d: "$88,000" }, // цены с 18 декабря
+  priceUpAt: "2026-12-18T00:00:00-08:00",
   legacyMeetings: "12 личных разборов",
   aiJewelerConfirmed: true,
   rightsHolder: "UME Tech Inc.",
@@ -1235,7 +1248,24 @@ const track = (name) => { window.dataLayer.push({ event:"cta_click", cta:name, m
 
 /* --- названия, цены --- */
 $$("[data-name]").forEach(el => el.textContent = C.names[el.dataset.name]);
-$$("[data-price]").forEach(el => el.textContent = C.prices[el.dataset.price]);
+const PRE = Date.now() < Date.parse(C.priceUpAt);
+const num = v => +String(v).replace(/[^0-9]/g,"");
+const usd = n => "$" + n.toLocaleString("en-US");
+$$("[data-price]").forEach(el => { const k = el.dataset.price;
+  if (!PRE) { el.textContent = C.pricesLater[k]; return; }
+  el.innerHTML = '<span class="p-now">' + C.prices[k] + '</span><span class="p-up">до 18 декабря · далее ' + C.pricesLater[k] + '</span>';
+  el.classList.add("has-up");
+});
+$$("[data-price-plain]").forEach(el => el.textContent = (PRE ? C.prices : C.pricesLater)[el.dataset.pricePlain]);
+$$("[data-save]").forEach(el => { const k = el.dataset.save; el.textContent = usd(num(C.pricesLater[k]) - num(C.prices[k])); });
+$$(".pre-up").forEach(el => { if (!PRE) el.remove(); });
+(function(){ const b = $("#priceUp"); if (!b) return; if (!PRE) { b.remove(); return; }
+  const tick = () => { const ms = Date.parse(C.priceUpAt) - Date.now(); if (ms <= 0) { b.remove(); return; }
+    const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
+    const dw = (d%10==1 && d%100!=11) ? "день" : (d%10>=2 && d%10<=4 && (d%100<10 || d%100>=20)) ? "дня" : "дней";
+    $("#puLeft").textContent = d > 0 ? d + " " + dw + " " + h + " ч" : h + " ч"; };
+  tick(); setInterval(tick, 60000); })();
+
 $$("[data-legacy-meet]").forEach(el => el.textContent = C.legacyMeetings + ", чат");
 ($("#legacyFormat")||{}).textContent = "Еженедельные встречи в Zoom лично с вами и с вашей командой, открытый чат и AI-ювелир. Погружение в ваш проект, а не просто встречи.";
 
