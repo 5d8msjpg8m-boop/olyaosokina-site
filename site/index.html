@@ -1256,7 +1256,7 @@ const num = v => +String(v).replace(/[^0-9]/g,"");
 const usd = n => "$" + n.toLocaleString("en-US");
 $$("[data-price]").forEach(el => { const k = el.dataset.price;
   if (!PRE) { el.textContent = C.pricesLater[k]; return; }
-  el.innerHTML = '<span class="p-now">' + C.prices[k] + '</span><span class="p-up"><i>до 18 декабря</i><em>с 18 декабря <b>' + C.pricesLater[k] + '</b></em></span>';
+  el.innerHTML = '<span class="p-now">' + C.prices[k] + '</span><span class="p-up"><i>цена при записи до 18 декабря</i><em>с 18 декабря стоимость <b>' + C.pricesLater[k] + '</b></em></span>';
   el.classList.add("has-up");
 });
 $$("[data-price-plain]").forEach(el => el.textContent = (PRE ? C.prices : C.pricesLater)[el.dataset.pricePlain]);
