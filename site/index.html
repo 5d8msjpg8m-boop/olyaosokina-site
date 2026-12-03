@@ -1188,7 +1188,7 @@ window.SITE_CONFIG = {
   windowStart: { month: 12, day: 4 },
   windowEnd:   { month: 12, day: 30 },  // до конца 30 декабря включительно
   assistant: "eva_artim",
-  testAppUrl: "",                       // НЕ ПРЕДОСТАВЛЕНО: ссылка на Telegram App (20 индексов)
+  testAppUrl: "https://t.me/sila_voli_app_bot/app",                       // НЕ ПРЕДОСТАВЛЕНО: ссылка на Telegram App (20 индексов)
   names: { a: "Стратегия 2027", b: "Клеточный цикл лидера", c: "Анатомия свободы", d: "Наследие" }, // рабочие названия форматов
   prices: { a: "$3,500", b: "$11,111", c: "$35,333", d: "$77,000" },
   legacyMeetings: "12 личных разборов",
@@ -1260,7 +1260,7 @@ const MSG = {
 $$("[data-cta]").forEach(a => { const k = a.dataset.cta; wire(a, MSG[k](), "cta_"+k); });
 wire($("#assist"), "Здравствуйте! Хочу узнать подробнее о форматах личной работы.", "assistant_float");
 const tb = $("#testBtn");
-if (C.testAppUrl) { tb.href = C.testAppUrl; tb.target = "_blank"; tb.rel = "noopener"; tb.addEventListener("click", ()=>track("test")); }
+if (C.testAppUrl) { tb.href = C.testAppUrl; tb.target = "_blank"; tb.rel = "noopener"; tb.addEventListener("click", ()=>{ track("test"); try{ window.dataLayer.push({event:"booking_click",format:"diagnostika_app"}); if (C.gaMeasurementId) gtag("event","booking_click",{format:"diagnostika_app"}); }catch(e){} }); }
 else { wire(tb, "Здравствуйте! Хочу пройти бесплатную самодиагностику по системе 20 индексов.", "test"); }
 $$("[data-handle]").forEach(e => e.textContent = "@" + C.assistant);
 const ft = $("#footTg"); ft.href = tg(""); ft.textContent = "t.me/" + C.assistant;
